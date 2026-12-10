@@ -13,33 +13,39 @@
 <body>
 
   <?php 
-    include_once "../config/config.php";
-    require "../includes/navbar.php";
+ include_once "../config/config.php";
+require "../includes/navbar.php";
 
-    $sql = "
-              SELECT 
+$sql = "
+    SELECT 
         exp.id_experiencia,
         exp.titulo,
-          exp.duracion, 
-          exp.grupos,
-          exp.idioma,
-          exp.descripcion,
-          exp.precio,
-          exp.url_imagen,
-          exp.estado,
-          GROUP_CONCAT(eti.nombre SEPARATOR ', ') AS etiquetas
-      FROM 
-        experiencias AS exp INNER JOIN 
-          experiencia_etiquetas AS exp_e ON exp.id_experiencia = exp_e.id_experiencia
-          INNER JOIN 
-          etiquetas AS eti ON exp_e.id_etiqueta = eti.id_etiqueta
-      GROUP BY 
+        exp.duracion, 
+        exp.grupos,
+        exp.idioma,
+        exp.descripcion,
+        exp.precio,
+        exp.url_imagen,
+        exp.estado,
+        GROUP_CONCAT(eti.nombre SEPARATOR ', ') AS etiquetas
+    FROM 
+        experiencias AS exp 
+    INNER JOIN 
+        experiencia_etiquetas AS exp_e 
+    ON 
+        exp.id_experiencia = exp_e.id_experiencia
+    INNER JOIN 
+        etiquetas AS eti 
+    ON 
+        exp_e.id_etiqueta = eti.id_etiqueta
+    GROUP BY 
         exp.id_experiencia;
-    ";
+";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->execute();
-    $result = $stmt->get_result();
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+
+$result = $stmt->fetchAll();
     
   ?>
 
@@ -63,25 +69,34 @@
         <p class="lead">Cada experiencia combina rigor histórico con emoción. Todas incluyen contexto documental y acompañamiento de especialistas.</p>
       </div>
 
-      <?php while($fila = $result->fetch_assoc()): ?>
-        <div class="exp-package">
-          <div>
-            <h3> <?php echo $fila["titulo"]; ?> </h3>
+     <?php foreach ($result as $fila): ?>
+    <div class="exp-package">
+        <div>
+            <h3><?php echo $fila["titulo"]; ?></h3>
+
             <div class="exp-package__meta">
-              <span>3 horas</span><span> <?php echo $fila["grupos"]; ?></span><span> <?php echo $fila["idioma"]; ?> </span>
+                <span>3 horas</span>
+                <span><?php echo $fila["grupos"]; ?></span>
+                <span><?php echo $fila["idioma"]; ?></span>
             </div>
-            <p class="exp-package__desc"> <?php echo $fila["descripcion"]; ?></p>
-          </div>
-          <div class="exp-package__price"><?php 
-            if ($fila["precio"] > 0) {
-              echo $fila["precio"];
-              }
-            else {
-              echo "Gratuito";
-            }
-            ?><small>MXN / persona</small></div>
+
+            <p class="exp-package__desc">
+                <?php echo $fila["descripcion"]; ?>
+            </p>
         </div>
-      <?php endwhile; ?>
+
+        <div class="exp-package__price">
+            <?php 
+                if ($fila["precio"] > 0) {
+                    echo $fila["precio"];
+                } else {
+                    echo "Gratuito";
+                }
+            ?>
+            <small>MXN / persona</small>
+        </div>
+    </div>
+<?php endforeach; ?>
 
       <div class="text-center">
         <h3>¿Quieres una experiencia a tu medida?</h3>
@@ -92,8 +107,6 @@
   </section>
       
   <?php 
-    $stmt->close();
-    $conn->close();
     
     require "../includes/footer.php";
   ?>

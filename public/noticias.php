@@ -36,10 +36,9 @@
       <span class="eyebrow">Noticias · Blog · Territorio</span>
       <h1 class="article-hero__title">El norte, en presente.</h1>
       <p class="article-hero__lead">
-        <?php $numero_blogs = $result1->fetch_assoc(); ?>
-        <?php echo $numero_blogs["numero"]; ?> líneas editoriales: 
-        <?php $blogs = $result3->fetch_assoc(); ?>  
-        <strong><?php echo $blogs["nombre"];?> </strong>.
+<?php echo $result1["numero"]; ?> líneas editoriales:
+
+<strong><?php echo $result3["nombre"]; ?></strong>.
       </p>
       <div class="article-meta">
         <span>Actualizado continuamente</span>
@@ -60,9 +59,11 @@
 
           <div class="hub-toolbar" data-filter-group="#noticias-grid">
             <button class="chip is-active" data-filter="all">Todo</button>
-              <?php while($categorias_noticias = $result5->fetch_assoc()): ?>
-                <button class="chip" data-filter="<?php echo $categorias_noticias["nombre"]; ?>"> <?php echo $categorias_noticias["nombre"]; ?> </button>
-              <?php endwhile; ?>
+              <?php foreach ($result5 as $categorias_noticias): ?>
+    <button class="chip" data-filter="<?php echo $categorias_noticias["nombre"]; ?>">
+        <?php echo $categorias_noticias["nombre"]; ?>
+    </button>
+<?php endforeach; ?>
           </div>
 
           <div id="noticias-grid" class="listing">

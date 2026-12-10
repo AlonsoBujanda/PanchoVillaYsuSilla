@@ -18,37 +18,41 @@
             c.condicion_label,
             tc.nombre
         FROM 
-            colecciones AS c INNER JOIN 
-            tipos_colecciones AS tc ON tc.id_tipo = c.id_tipo;
+            colecciones AS c 
+        INNER JOIN 
+            tipos_colecciones AS tc 
+        ON 
+            tc.id_tipo = c.id_tipo;
     ";
 
-    $result = $conn->query($sql);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
+    $result = $stmt->fetchAll();
 
     $colecciones = [];
 
-    if ($result) {
-            while ($fila = $result->fetch_assoc()) {
-                $colecciones[] = [
-                    "id" => $fila["id_coleccion"],
-                    "tipo" => $fila["nombre"],
-                    "tipoLabel" => $fila["nombre"],
-                    "titulo" => $fila["titulo"],
-                    "descripcion" => $fila["descripcion"],
-                    "fecha" => $fila["fecha"],
-                    "autoria" => $fila["autoria"],
-                    "archivo" => $fila["archivo"],
-                    "derechos" => $fila["derechos"],
-                    "condicion" => $fila["condicion"],
-                    "condicionLabel" => $fila["condicion_label"],
-                    "imagen" => $fila["imagen"],
-                    "alt" => $fila["alt"]
-                ];
-            }
-        }
+    foreach ($result as $fila) {
+        $colecciones[] = [
+            "id" => $fila["id_coleccion"],
+            "tipo" => $fila["nombre"],
+            "tipoLabel" => $fila["nombre"],
+            "titulo" => $fila["titulo"],
+            "descripcion" => $fila["descripcion"],
+            "fecha" => $fila["fecha"],
+            "autoria" => $fila["autoria"],
+            "archivo" => $fila["archivo"],
+            "derechos" => $fila["derechos"],
+            "condicion" => $fila["condicion"],
+            "condicionLabel" => $fila["condicion_label"],
+            "imagen" => $fila["imagen"],
+            "alt" => $fila["alt"]
+        ];
+    }
 
-        echo json_encode(
-            ["colecciones" => $colecciones],
-            JSON_UNESCAPED_UNICODE
-        );
+    echo json_encode(
+        ["colecciones" => $colecciones],
+        JSON_UNESCAPED_UNICODE
+    );
 
 ?>

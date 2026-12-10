@@ -61,9 +61,11 @@
 
           <div class="hub-toolbar" data-filter-group="#colecciones-grid">
             <button class="chip is-active" data-filter="all">Todo</button>
-            <?php while($tipos_colecciones = $result1->fetch_assoc()): ?>
-            <button class="chip" data-filter="<?php echo $tipos_colecciones["nombre"]; ?>"> <?php echo $tipos_colecciones["nombre"]; ?></button>
-            <?php endwhile; ?>
+            <?php foreach($result1 as $tipos_colecciones): ?>
+    <button class="chip" data-filter="<?php echo $tipos_colecciones["nombre"]; ?>">
+        <?php echo $tipos_colecciones["nombre"]; ?>
+    </button>
+<?php endforeach; ?>
           </div>
 
           <div id="colecciones-grid" class="collection-grid">

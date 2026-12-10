@@ -5,7 +5,7 @@ declare(strict_types=1);
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'ap_turismo');
 define('DB_USER', 'root');
-define('DB_PASS', 'msigf63thin');
+define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 try {

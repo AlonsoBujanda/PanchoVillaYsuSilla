@@ -12,7 +12,7 @@
 
     ?>
 
-     <header class="site-header">
+    <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.php" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
         <!-- <span class="brand__mark" aria-hidden="true">V</span>  esto es para poner nomas la letra V en un cuadrito como de  -->

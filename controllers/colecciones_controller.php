@@ -1,8 +1,9 @@
 <?php 
     require "../config/config.php";
 
-    function tipos_colecciones () {
-        global $conn;
+    function tipos_colecciones() {
+        global $pdo;
+
         $sql = "
             SELECT 
                 nombre 
@@ -10,11 +11,11 @@
                 tipos_colecciones;
         ";
 
-        $stmt = $conn->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute();
-        $result = $stmt->get_result();
+
+        $result = $stmt->fetchAll();
 
         return $result;
     }
-
 ?>

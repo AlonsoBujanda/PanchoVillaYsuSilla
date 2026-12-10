@@ -3,60 +3,69 @@
     require "../config/config.php";
 
     function no_blogs() {
-        global $conn;
+        global $pdo;
 
         $sql1 = "
-        SELECT 
-            COUNT(id_blog) AS numero 
-        FROM 
-            blogs;
+            SELECT 
+                COUNT(id_blog) AS numero 
+            FROM 
+                blogs;
         ";
 
-        $stmt = $conn->prepare($sql1);
+        $stmt = $pdo->prepare($sql1);
         $stmt->execute();
-        $result1 = $stmt->get_result();
+
+        $result1 = $stmt->fetch();
 
         return $result1;
     }
 
 
-    function concatenar_blogs () {
-        global $conn;
+    function concatenar_blogs() {
+        global $pdo;
+
         $sql3 = "
             SELECT 
                 GROUP_CONCAT(nombre SEPARATOR ', ') AS nombre 
             FROM 
                 blogs;
-    ";
+        ";
 
-        $stmt = $conn->prepare($sql3);
+        $stmt = $pdo->prepare($sql3);
         $stmt->execute();
-        $result3 = $stmt->get_result();
+
+        $result3 = $stmt->fetch();
 
         return $result3;
     }
 
-    function get_nombres_blogs () {
-        global $conn;
+
+    function get_nombres_blogs() {
+        global $pdo;
 
         $sql = "
             SELECT 
                 B.nombre,
                 CB.nombre AS categoria
             FROM 
-                blogs AS B INNER JOIN 
-                categorias_blogs AS CB ON b.id_categoria = CB.id_categoria;
+                blogs AS B 
+            INNER JOIN 
+                categorias_blogs AS CB 
+            ON 
+                B.id_categoria = CB.id_categoria;
         ";
 
-        $stmt = $conn->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute();
-        $result = $stmt->get_result();
+
+        $result = $stmt->fetchAll();
 
         return $result;
     }
 
-    function get_categorias_noticias () {
-        global $conn;
+
+    function get_categorias_noticias() {
+        global $pdo;
 
         $sql = "
             SELECT 
@@ -65,11 +74,12 @@
                 categorias_noticias;
         ";
 
-        $stmt = $conn->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute();
-        $result = $stmt->get_result();
+
+        $result = $stmt->fetchAll();
 
         return $result;
-
     }
+
 ?>
