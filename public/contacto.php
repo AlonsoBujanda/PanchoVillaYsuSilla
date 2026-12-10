@@ -51,31 +51,10 @@ function old(string $k, array $old): string {
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
-        <span class="brand__name">
-          Villa y la Gran Guerra
-          <small>Norte de México</small>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html">Turismo</a>
-        <a href="sonora.html">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.php" aria-current="page">Contacto</a>
-      </nav>
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <?php 
+    require "../includes/navbar.php";
+  ?>
+
 
   <section class="section section--historia">
     <div class="container">
@@ -160,49 +139,10 @@ function old(string $k, array $old): string {
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color: rgba(251,245,232,.7); max-width: 320px;">
-            Centro Internacional de Divulgación Científica e Histórica del Norte de México.
-          </p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.php">Prensa</a></li>
-            <li><a href="contacto.php">Colaboraciones</a></li>
-            <li><a href="contacto.php">Publicidad</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
-
+  <?php 
+    require "../includes/footer.php";
+  ?>
+  
   <script src="script.js"></script>
   <script>
     // Validación visual para pintar los campos vacíos de rojo

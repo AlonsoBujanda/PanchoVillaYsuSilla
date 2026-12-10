@@ -13,32 +13,11 @@
 <body>
 
   <!-- ============ Cabecera / Header (Nav Menu) ============ -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
-        <!-- <span class="brand__mark" aria-hidden="true">V</span>  esto es para poner nomas la letra V en un cuadrito como de  -->
-        <span class="brand__name">
-          Villa y la Gran Guerra
-          <small>Norte de México</small>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html" aria-current="page">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html">Turismo</a>
-        <a href="sonora.html">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.php">Contacto</a>
-      </nav>
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  
+  <?php 
+    require "../includes/navbar.php";
+  ?>
+
 
   <!-- ============ Portada / Aquí se pone a Pancho Villa (Agregar foto)============ -->
   <section class="hero">
@@ -55,8 +34,8 @@
         Agua Prieta, Sonora · 1915.
       </p>
       <div class="hero__actions">
-        <a href="historia.html" class="btn btn--primary">Descubrir la historia</a>
-        <a href="turismo.html" class="btn btn--outline">Explorar el territorio</a>
+        <a href="historia.php" class="btn btn--primary">Descubrir la historia</a>
+        <a href="turismo.php" class="btn btn--outline">Explorar el territorio</a>
       </div>
     </div>
   </section>
@@ -71,19 +50,19 @@
       </div>
 
       <div class="chapters">
-        <a href="historia.html" class="chapter reveal">
+        <a href="historia.php" class="chapter reveal">
           <div class="chapter__media"><img src="IMG/plan_aguaprieta.jpg" alt="Los constitucionalistas" loading="lazy" /></div>
           <span class="chapter__label">Los constitucionalistas</span>
         </a>
-        <a href="historia.html" class="chapter reveal">
+        <a href="historia.php" class="chapter reveal">
           <div class="chapter__media"><img src="IMG/defensa_aguaprieta.jpg" alt="La defensa de Agua Prieta" loading="lazy" /></div>
           <span class="chapter__label">La defensa de Agua Prieta</span>
         </a>
-        <a href="historia.html" class="chapter reveal">
+        <a href="historia.php" class="chapter reveal">
           <div class="chapter__media"><img src="IMG/PanVilla1.jpg" alt="La carga de caballería" loading="lazy" /></div>
           <span class="chapter__label">La carga de caballería</span>
         </a>
-        <a href="historia.html" class="chapter reveal">
+        <a href="historia.php" class="chapter reveal">
           <div class="chapter__media"><img src="IMG/plazaazueta.jpeg" alt="Agua Prieta 1915" loading="lazy" /></div>
           <span class="chapter__label">Agua Prieta 1915: donde una frontera detuvo a Pancho Villa</span>
         </a>
@@ -111,7 +90,7 @@
           </div>
 
           <div class="chapters" style="grid-template-columns: repeat(2, 1fr);">
-            <a href="turismo.html" class="card reveal">
+            <a href="turismo.php" class="card reveal">
               <div class="card__media"><img src="IMG/los_arcos.jpeg" alt="Turismo cultural" loading="lazy" /></div>
               <div class="card__body">
                 <p class="card__kicker">Turismo</p>
@@ -119,7 +98,7 @@
                 <p class="card__text">Descubre la historia y las expresiones culturales de Agua Prieta.</p>
               </div>
             </a>
-            <a href="turismo.html" class="card reveal">
+            <a href="turismo.php" class="card reveal">
               <div class="card__media"><img src="IMG/AntiguaAduana.jpeg" alt="Patrimonio histórico" loading="lazy" /></div>
               <div class="card__body">
                 <p class="card__kicker">Historia y patrimonio</p>
@@ -127,7 +106,7 @@
                 <p class="card__text">Lugares que conservan la memoria de nuestra ciudad.</p>
               </div>
             </a>
-            <a href="experiencias.html" class="card reveal">
+            <a href="experiencias.php" class="card reveal">
               <div class="card__media"><img src="IMG/plazaazueta.jpeg" alt="Experiencias históricas" loading="lazy" /></div>
               <div class="card__body">
                 <p class="card__kicker">Experiencias</p>
@@ -135,7 +114,7 @@
                 <p class="card__text">No te conformes con conocer una fecha: comprende lo que sucedió.</p>
               </div>
             </a>
-            <a href="museo-vivo.html" class="card reveal">
+            <a href="museo-vivo.php" class="card reveal">
               <div class="card__media"><img src="IMG/museo_vivo.jpg" alt="Museo vivo" loading="lazy" /></div>
               <div class="card__body">
                 <p class="card__kicker">Museo Vivo</p>
@@ -172,56 +151,12 @@
         Villa y la Gran Guerra es una plataforma de divulgación histórica, turismo cultural
         y experiencias del norte de México. Cada visitante es un embajador.
       </p>
-      <a href="turismo.html" class="btn btn--primary">Comenzar la experiencia</a>
+      <a href="turismo.php" class="btn btn--primary">Comenzar la experiencia</a>
     </div>
   </section>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color: rgba(251,245,232,.7); max-width: 320px;">
-            Centro Internacional de Divulgación Científica e Histórica del Norte de México.
-            Investigación, patrimonio y territorio desde Agua Prieta, Sonora.
-          </p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="#">Archivo</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.php">Prensa</a></li>
-            <li><a href="contacto.php">Colaboraciones</a></li>
-            <li><a href="contacto.php">Publicidad</a></li>
-            <li><a href="#">Aviso legal</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
+  <?php require "../includes/footer.php"; ?>
 
   <script src="script.js"></script>
 </body>

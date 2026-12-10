@@ -17,34 +17,7 @@
 <body>
 
   <!-- CABECERA -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-
-      <a href="index.html" class="brand">
-        <span class="brand__name">
-          Villa y la Gran Guerra
-          <small>Norte de México</small>
-        </span>
-      </a>
-
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html">Turismo</a>
-        <a href="sonora.html">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html" aria-current="page">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.php">Contacto</a>
-      </nav>
-
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <?php require "../includes/navbar.php"; ?>
 
   <!-- PORTADA -->
   <section class="article-hero museo-hero">
@@ -381,7 +354,7 @@
             durante la Batalla de Agua Prieta.
           </p>
 
-          <a href="campo-batalla.html" class="btn btn--outline">
+          <a href="campo-batalla.php" class="btn btn--outline">
             Explorar Campo de Batalla
           </a>
         </div>
@@ -400,7 +373,7 @@
 
       <div class="related-grid">
 
-        <a href="historia.html" class="card reveal">
+        <a href="historia.php" class="card reveal">
           <div class="card__body">
             <p class="card__kicker">Historia</p>
             <h3 class="card__title">Agua Prieta 1915</h3>
@@ -411,7 +384,7 @@
           </div>
         </a>
 
-        <a href="campo-batalla.html" class="card reveal">
+        <a href="campo-batalla.php" class="card reveal">
           <div class="card__body">
             <p class="card__kicker">Campo de Batalla</p>
             <h3 class="card__title">El escenario histórico</h3>
@@ -422,7 +395,7 @@
           </div>
         </a>
 
-        <a href="colecciones.html" class="card reveal">
+        <a href="colecciones.php" class="card reveal">
           <div class="card__body">
             <p class="card__kicker">Colecciones</p>
             <h3 class="card__title">Explora los archivos</h3>
@@ -438,55 +411,7 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color:rgba(251,245,232,.7)">
-            Centro Internacional de Divulgación Científica
-            e Histórica del Norte de México.
-          </p>
-        </div>
-
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.html">Prensa</a></li>
-            <li><a href="contacto.html">Colaboraciones</a></li>
-            <li><a href="contacto.html">Publicidad</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
+  <?php require "../includes/footer.php"; ?>
 
   <script src="script.js"></script>
 </body>
