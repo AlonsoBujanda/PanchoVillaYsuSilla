@@ -103,28 +103,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- 8. Validación de formularios ---------- */
-  document.querySelectorAll('form[data-validate]').forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let valid = true;
-      form.querySelectorAll('[required]').forEach(field => {
-        if (!field.value.trim()) {
-          valid = false;
-          field.style.borderColor = '#b83a2b';
-        } else {
-          field.style.borderColor = '';
-        }
-      });
-      if (!valid) return;
-      const success = form.parentElement.querySelector('.form-success');
-      if (success) {
-        success.classList.add('is-visible');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+document.querySelectorAll('form[data-validate]').forEach(form => {
+  // Si el formulario tiene id="form-contacto", lo ignoramos
+  // porque PHP y el script de contacto.php ya se encargan de él.
+  if (form.id === 'form-contacto') return;
+
+  form.addEventListener('submit', (e) => {
+    let valid = true;
+    form.querySelectorAll('[required]').forEach(field => {
+      if (!field.value.trim()) {
+        valid = false;
+        field.style.borderColor = '#b83a2b';
+      } else {
+        field.style.borderColor = '';
       }
-      form.reset();
     });
+    if (!valid) {
+      e.preventDefault();
+      return;
+    }
   });
-  
+});
 
 
 
