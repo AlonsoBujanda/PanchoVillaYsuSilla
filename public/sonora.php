@@ -13,32 +13,7 @@
 <body>
 
   <!-- ============ Cabecera / Header (Nav Menu) ============ -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
-        <!-- <span class="brand__mark" aria-hidden="true">V</span>  esto es para poner nomas la letra V en un cuadrito como de  -->
-        <span class="brand__name">
-          Villa y la Gran Guerra
-          <small>Norte de México</small>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html">Turismo</a>
-        <a href="sonora.html" aria-current="page">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <?php require "../includes/navbar.php"; ?>
 
 <main>
 
@@ -61,7 +36,7 @@
 
       <div id="sonora-grid" class="listing">
 
-        <a href="turismo.html" class="card" data-cat="turismo">
+        <a href="turismo.php" class="card" data-cat="turismo">
           <div class="card__media"><img src="IMG/los_arcos.jpeg" alt="Turismo cultural" loading="lazy"></div>
           <div class="card__body">
             <p class="card__kicker">Turismo</p>
@@ -153,58 +128,17 @@
       <p class="lead" style="max-width: 620px; margin: 1rem auto 2rem;">
         Esta sección alojará las noticias y comunicados de la Secretaría de Turismo de Sonora, generando convenios y contenido verificado.
       </p>
-      <a href="noticias.html" class="btn btn--primary">Ver noticias</a>
+      <a href="noticias.php" class="btn btn--primary">Ver noticias</a>
     </div>
   </section>
 
 </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color: rgba(251,245,232,.7); max-width: 320px;">
-            Centro Internacional de Divulgación Científica e Histórica del Norte de México.
-            Investigación, patrimonio y territorio desde Agua Prieta, Sonora.
-          </p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="#">Archivo</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.html">Prensa</a></li>
-            <li><a href="contacto.html">Colaboraciones</a></li>
-            <li><a href="contacto.html">Publicidad</a></li>
-            <li><a href="#">Aviso legal</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
+  
+  <?php 
+    require "../includes/footer.php";
+  ?>
 
   <script src="script.js"></script>
 </body>

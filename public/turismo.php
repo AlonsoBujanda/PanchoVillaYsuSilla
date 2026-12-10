@@ -13,29 +13,7 @@
 <body>
 
   <!-- ============ HEADER ============ -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
-        
-        <span class="brand__name">Villa y la Gran Guerra<small>Norte de México</small></span>
-      </a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html" aria-current="page">Turismo</a>
-        <a href="sonora.html">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <?php require "../includes/navbar.php"; ?>
 
   <!-- ============ TURISMO HERO ============ -->
   <section class="turismo-hero">
@@ -106,7 +84,7 @@
               <h3 class="subcat__title">Turismo wellness</h3>
               <p class="subcat__text">Recreación, descanso y vida saludable. Espacios para disfrutar, descansar y convivir.</p>
             </a>
-            <a href="experiencias.html" class="subcat reveal">
+            <a href="experiencias.php" class="subcat reveal">
               <span class="subcat__num">08</span>
               <h3 class="subcat__title">Experiencias</h3>
               <p class="subcat__text">Historia, cultura y vida fronteriza. Vive Agua Prieta a través de sus lugares y tradiciones.</p>
@@ -265,55 +243,14 @@
       <p class="lead" style="max-width: 620px; margin: 1rem auto 2rem;">
         Te invitamos a conocerla y descubrir todo lo que hace especial a nuestra ciudad.
       </p>
-      <a href="historia.html" class="btn btn--primary">Conocer su historia</a>
+      <a href="historia.php" class="btn btn--primary">Conocer su historia</a>
     </div>
   </section>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color: rgba(251,245,232,.7); max-width: 320px;">
-            Centro Internacional de Divulgación Científica e Histórica del Norte de México.
-          </p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="#">Archivo</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.html">Prensa</a></li>
-            <li><a href="contacto.html">Colaboraciones</a></li>
-            <li><a href="contacto.html">Publicidad</a></li>
-            <li><a href="#">Aviso legal</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
+  <?php 
+    require "../includes/footer.php";
+  ?>
 
   <script src="script.js"></script>
 </body>

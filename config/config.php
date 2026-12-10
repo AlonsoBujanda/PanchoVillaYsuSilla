@@ -12,6 +12,5 @@ if (!$conn) {
     die("Fallo la conexion: " . mysqli_connect_error());
 }
 
-echo "Conexion exitosa";
 
 ?>
