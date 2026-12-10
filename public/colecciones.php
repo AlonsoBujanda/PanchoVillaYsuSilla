@@ -15,29 +15,13 @@
 </head>
 <body>
 
-  <!-- =============== 1. CABECERA / MENÚ PRINCIPAL ============ -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="Villa y la Gran Guerra — Inicio">
-        <span class="brand__name">Villa y la Gran Guerra<small>Norte de México</small></span>
-      </a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="index.html">Índice</a>
-        <a href="historia.html">Historia</a>
-        <a href="turismo.html">Turismo</a>
-        <a href="sonora.html">Sonora</a>
-        <a href="experiencias.html">Experiencias</a>
-        <a href="museo-vivo.html">Museo Vivo</a>
-        <a href="campo-batalla.html">Campo de Batalla</a>
-        <a href="colecciones.html" aria-current="page">Colecciones</a>
-        <a href="noticias.html">Noticias</a>
-        <a href="contacto.php">Contacto</a>
-      </nav>
-      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+  <?php 
+    require "../includes/navbar.php";
+    include_once "../controllers/colecciones_controller.php";
+
+    $result1 = tipos_colecciones();
+
+  ?>
 
 <main>
 
@@ -77,11 +61,9 @@
 
           <div class="hub-toolbar" data-filter-group="#colecciones-grid">
             <button class="chip is-active" data-filter="all">Todo</button>
-            <button class="chip" data-filter="fotografias">Fotografías</button>
-            <button class="chip" data-filter="documentos">Documentos</button>
-            <button class="chip" data-filter="mapas">Mapas</button>
-            <button class="chip" data-filter="prensa">Prensa</button>
-            <button class="chip" data-filter="patrimonio">Patrimonio</button>
+            <?php while($tipos_colecciones = $result1->fetch_assoc()): ?>
+            <button class="chip" data-filter="<?php echo $tipos_colecciones["nombre"]; ?>"> <?php echo $tipos_colecciones["nombre"]; ?></button>
+            <?php endwhile; ?>
           </div>
 
           <div id="colecciones-grid" class="collection-grid">
@@ -91,7 +73,7 @@
           <div class="sponsored-inline" data-ad="espacio-colecciones-movil">
             <span class="ad-label">Publicidad</span>
             <p><strong>Espacio disponible.</strong> Tu negocio puede acompañar esta colección.</p>
-            <a href="contacto.html" class="btn btn--ghost btn--sm">Conocer opciones</a>
+            <a href="contacto.php" class="btn btn--ghost btn--sm">Conocer opciones</a>
           </div>
         </div>
 
@@ -120,7 +102,7 @@
           Cada aportación se registra con su autoría y su procedencia, y se publica solo con
           la autorización de quien la comparte. Así el archivo crece con la comunidad.
         </p>
-        <a href="contacto.html" class="btn btn--outline">Colaborar con el archivo</a>
+        <a href="contacto.php" class="btn btn--outline">Colaborar con el archivo</a>
       </div>
     </div>
   </section>
@@ -132,21 +114,21 @@
         <h2>Sigue descubriendo</h2>
       </div>
       <div class="related-grid">
-        <a href="historia.html" class="card">
+        <a href="historia.php" class="card">
           <div class="card__body">
             <p class="card__kicker">Historia</p>
             <h3 class="card__title">Agua Prieta, 1915</h3>
             <p class="card__text">La frontera donde la Revolución cambió de rumbo.</p>
           </div>
         </a>
-        <a href="experiencias.html" class="card">
+        <a href="experiencias.php" class="card">
           <div class="card__body">
             <p class="card__kicker">Experiencias</p>
             <h3 class="card__title">Vive la historia</h3>
             <p class="card__text">Narrativa, mapas y conversación con investigadores.</p>
           </div>
         </a>
-        <a href="noticias.html" class="card">
+        <a href="noticias.php" class="card">
           <div class="card__body">
             <p class="card__kicker">Noticias y blog</p>
             <h3 class="card__title">El norte, en presente</h3>
@@ -179,54 +161,9 @@
 
 </main>
 
-  <!-- =========== 8. PIE DE PÁGINA================================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>Villa y la Gran Guerra</h4>
-          <p style="color: rgba(251,245,232,.7); max-width: 320px;">
-            Centro Internacional de Divulgación Científica e Histórica del Norte de México.
-            Investigación, patrimonio y territorio desde Agua Prieta, Sonora.
-          </p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul>
-            <li><a href="historia.html">Historia</a></li>
-            <li><a href="turismo.html">Turismo</a></li>
-            <li><a href="sonora.html">Sonora</a></li>
-            <li><a href="experiencias.html">Experiencias</a></li>
-            <li><a href="noticias.html">Noticias</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Investigación</h4>
-          <ul>
-            <li><a href="museo-vivo.html">Museo Vivo</a></li>
-            <li><a href="campo-batalla.html">Campo de Batalla</a></li>
-            <li><a href="colecciones.html">Colecciones</a></li>
-            <li><a href="#">Archivo</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="contacto.html">Prensa</a></li>
-            <li><a href="contacto.html">Colaboraciones</a></li>
-            <li><a href="contacto.html">Publicidad</a></li>
-            <li><a href="#">Aviso legal</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Villa y la Gran Guerra · ITAP</span>
-        <span>Agua Prieta, Sonora · Norte de México</span>
-      </div>
-    </div>
-  </footer>
-
-
+  <?php 
+    require "../includes/footer.php";
+  ?>
 
     <script src="data/colecciones.js"></script>
     <script src="script.js"></script>

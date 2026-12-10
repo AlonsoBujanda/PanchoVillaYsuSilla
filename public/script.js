@@ -128,14 +128,37 @@ document.querySelectorAll('form[data-validate]').forEach(form => {
 
 
   /* =====================================================================
-     9. CARGA DINÁMICA DESDE VARIABLES JS (sin fetch)
+    9. CARGA DINÁMICA DESDE VARIABLES JS (sin fetch)
      ===================================================================== */
 
   /* ---------- 9A. COLECCIONES ---------- */
   const gridColecciones = document.getElementById('colecciones-grid');
-  if (gridColecciones && window.DATA_COLECCIONES) {
-    renderColecciones(window.DATA_COLECCIONES.piezas, gridColecciones);
-    inicializarFiltrosColecciones();
+  if (gridColecciones) {
+
+    let todasColecciones = [];
+
+    // Obtener los artículos desde PHP
+    fetch('../controllers/obtener_colecciones.php')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error al consultar las colecciones');
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            todasColecciones = data.colecciones;
+
+            renderColecciones(todasColecciones, gridColecciones);
+            
+            inicializarFiltrosColecciones();
+        })
+        .catch(error => {
+            console.error(error);
+            gridColecciones.innerHTML = '<p>No se pudieron cargar las colecciones.</p>';
+        });
+
+    
   } else if (gridColecciones) {
     console.warn('DATA_COLECCIONES no está definido. ¿Falta <script src="data/colecciones.js">?');
   }
@@ -206,11 +229,34 @@ document.querySelectorAll('form[data-validate]').forEach(form => {
 
   /* ---------- 9B. NOTICIAS con paginación ---------- */
   const gridNoticias = document.getElementById('noticias-grid');
-  if (gridNoticias && window.DATA_NOTICIAS) {
-    let todosArticulos = window.DATA_NOTICIAS.articulos;
+  if (gridNoticias) {
+    let todosArticulos = [];
     let filtroActual = 'all';
     let paginaActual = 1;
     const POR_PAGINA = 12;
+
+    // Obtener los artículos desde PHP
+    fetch('../controllers/obtener_noticias.php')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error al consultar los artículos');
+            }
+
+            return response.json();
+        })
+        .then(data => {
+
+            todosArticulos = data.articulos;
+
+            renderPagina();
+            inicializarFiltrosNoticias();
+
+        })
+        .catch(error => {
+            console.error(error);
+            gridNoticias.innerHTML = '<p>No se pudieron cargar las noticias.</p>';
+        });
+
 
     renderPagina();
     inicializarFiltrosNoticias();
@@ -237,9 +283,9 @@ document.querySelectorAll('form[data-validate]').forEach(form => {
             ${badgePatrocinado}
             <div class="card__media"><img src="${a.imagen}" alt="${a.titulo}" loading="lazy"></div>
             <div class="card__body">
-              <p class="card__kicker">${a.catLabel}</p>
+              <p class="card__kicker">${a.cat}</p>
               <h3 class="card__title">${a.titulo}</h3>
-              <p class="card__text">${a.descripcion}</p>
+              <p class="card__text">${a.resumen}</p>
               <div class="biz-card__meta" style="margin-top:.8rem;">${metaHTML}</div>
             </div>
           </a>
@@ -247,7 +293,9 @@ document.querySelectorAll('form[data-validate]').forEach(form => {
       }).join('');
 
       renderPaginacion(totalPaginas);
-    }
+    } 
+
+    
 
     function renderPaginacion(totalPaginas) {
       let contenedor = document.getElementById('paginacion-noticias');
